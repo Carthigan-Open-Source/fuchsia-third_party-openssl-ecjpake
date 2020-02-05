@@ -172,11 +172,18 @@ int main(int argc, char **argv)
         char *name;
     } test_curve;
 
+// Note: BoringSSL currently supports the following EC groups:
+//   NID_secp224r1 (P-224),
+//   NID_X9_62_prime256v1 (P-256),
+//   NID_secp384r1 (P-384),
+//   NID_secp521r1 (P-521)
     test_curve test_curves[] = {
+# ifndef OPENSSL_IS_BORINGSSL
             /* SECG PRIME CURVES TESTS */
             {NID_secp160r1, "SECG Prime-Curve P-160"},
             /* NIST PRIME CURVES TESTS */
             {NID_X9_62_prime192v1, "NIST Prime-Curve P-192"},
+# endif
             {NID_secp224r1, "NIST Prime-Curve P-224"},
             {NID_X9_62_prime256v1, "NIST Prime-Curve P-256"},
             {NID_secp384r1, "NIST Prime-Curve P-384"},
