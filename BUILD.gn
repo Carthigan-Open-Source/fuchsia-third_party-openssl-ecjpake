@@ -15,15 +15,16 @@ source_set("openssl-ecjpake") {
 }
 
 config("openssl-ecjpake_config") {
-  include_dirs = [ ".", "openssl" ]
+  include_dirs = [
+    ".",
+    "openssl",
+  ]
 }
 
 executable("openssl-ecjpake_test") {
   testonly = true
   visibility = [ ":*" ]
-  sources = [
-    "ecjpaketest.c",
-  ]
+  sources = [ "ecjpaketest.c" ]
   configs += [ ":openssl-ecjpake_test_config" ]
   deps = [
     ":openssl-ecjpake",
@@ -33,7 +34,10 @@ executable("openssl-ecjpake_test") {
 
 config("openssl-ecjpake_test_config") {
   configs = [ ":openssl-ecjpake_config" ]
-  cflags = [ "-Wno-error=sign-compare" ]
+  cflags = [
+    "-Wno-error=sign-compare",
+    "-Wno-conversion",
+  ]
 }
 
 unittest_package("openssl-ecjpake_tests") {
