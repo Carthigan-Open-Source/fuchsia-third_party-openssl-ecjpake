@@ -13,7 +13,6 @@ source_set("openssl-ecjpake") {
   public_configs = [ ":openssl-ecjpake_config" ]
   deps = [ "//third_party/boringssl" ]
   # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
-  cflags = [ "-Wno-conversion" ]
 }
 
 config("openssl-ecjpake_config") {
@@ -21,6 +20,8 @@ config("openssl-ecjpake_config") {
     ".",
     "openssl",
   ]
+  cflags = [ "-Wno-conversion" ]
+  visibility = [ ":*" ]
 }
 
 executable("openssl-ecjpake_test") {
