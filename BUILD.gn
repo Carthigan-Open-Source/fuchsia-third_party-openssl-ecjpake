@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//build/test/test_package.gni")
+import("//src/sys/build/components.gni")
 
 source_set("openssl-ecjpake") {
   sources = [
@@ -12,6 +12,7 @@ source_set("openssl-ecjpake") {
   public = [ "openssl/ecjpake.h" ]
   public_configs = [ ":openssl-ecjpake_config" ]
   deps = [ "//third_party/boringssl" ]
+
   # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
 }
 
@@ -37,6 +38,7 @@ executable("openssl-ecjpake_test") {
 
 config("openssl-ecjpake_test_config") {
   configs = [ ":openssl-ecjpake_config" ]
+
   # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
   cflags = [
     "-Wno-error=sign-compare",
@@ -44,11 +46,6 @@ config("openssl-ecjpake_test_config") {
   ]
 }
 
-unittest_package("openssl-ecjpake_tests") {
+fuchsia_unittest_package("openssl-ecjpake_tests") {
   deps = [ ":openssl-ecjpake_test" ]
-  tests = [
-    {
-      name = "openssl-ecjpake_test"
-    },
-  ]
 }
